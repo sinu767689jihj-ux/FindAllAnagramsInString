@@ -1,0 +1,71 @@
+import java.util.HashMap;
+import java.util.List;
+import java.util.ArrayList;
+
+public class FindAllAnagramsInString {
+
+    public boolean fun(HashMap<Character,Integer> hm1, HashMap<Character,Integer> hm2){
+        if(hm1.size() != hm2.size()){
+            return false;
+        }
+
+        for(char key : hm1.keySet()){
+            if(!hm2.containsKey(key)){
+                return false;
+            }
+
+            if(!hm1.get(key).equals(hm2.get(key))){
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public List<Integer> findAnagrams(String s, String p){
+
+        HashMap<Character,Integer> hm1 = new HashMap<>();
+        HashMap<Character,Integer> hm2 = new HashMap<>();
+
+        for(int i=0;i<p.length();i++){
+            char ch = p.charAt(i);
+            hm2.put(ch, hm2.getOrDefault(ch,0)+1);
+        }
+
+        List<Integer> ans = new ArrayList<>();
+
+        int l=0;
+        int k=p.length();
+
+        for(int r=0;r<s.length();r++){
+
+            char chr = s.charAt(r);
+            hm1.put(chr, hm1.getOrDefault(chr,0)+1);
+
+            if(r-l+1 == k){
+
+                if(fun(hm1, hm2)){
+                    ans.add(l);
+                }
+
+                char chl = s.charAt(l);
+                hm1.put(chl, hm1.get(chl)-1);
+
+                if(hm1.get(chl)==0){
+                    hm1.remove(chl);
+                }
+
+                l++;
+            }
+        }
+
+        return ans;
+    }
+    public static void main(String[] args) {
+        FindAllAnagramsInString obj = new FindAllAnagramsInString();
+        String s = "cbaebabacd";
+        String p = "abc";
+        List<Integer> result = obj.findAnagrams(s, p);
+        System.out.println(result); // Output: [0, 6]
+    }
+}
